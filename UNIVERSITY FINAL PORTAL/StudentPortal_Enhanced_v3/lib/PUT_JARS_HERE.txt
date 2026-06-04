@@ -1,0 +1,9 @@
+Place these 2 JAR files in this lib/ folder:
+
+1. mysql-connector-java-8.0.28.jar
+   Download: https://repo1.maven.org/maven2/mysql/mysql-connector-java/8.0.28/mysql-connector-java-8.0.28.jar
+
+2. itextpdf-5.5.13.jar
+   Download: https://repo1.maven.org/maven2/com/itextpdf/itextpdf/5.5.13/itextpdf-5.5.13.jar
+
+NOTE: jcalendar is NO LONGER NEEDED - it has been removed from the project.

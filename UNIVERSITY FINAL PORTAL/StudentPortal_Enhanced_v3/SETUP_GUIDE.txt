@@ -1,0 +1,171 @@
+╔══════════════════════════════════════════════════════════════════╗
+║   UNIVERSITY PORTAL - COMPLETE SETUP GUIDE (ERROR FREE VERSION)    ║
+║   No jcalendar needed! Only 2 JARs required.                    ║
+╚══════════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ LIBRARIES YOU NEED  (Only 2 JAR files)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ JAR 1 — MySQL Connector (connects Java to MySQL)
+ ┌──────────────────────────────────────────────────────────────┐
+ │ File:    mysql-connector-java-8.0.28.jar                     │
+ │ Download: https://repo1.maven.org/maven2/mysql/              │
+ │          mysql-connector-java/8.0.28/                        │
+ │          mysql-connector-java-8.0.28.jar                     │
+ │ → Right-click the link → Save As → save to lib/ folder       │
+ └──────────────────────────────────────────────────────────────┘
+
+ JAR 2 — iText PDF (generates all PDF reports)
+ ┌──────────────────────────────────────────────────────────────┐
+ │ File:    itextpdf-5.5.13.jar                                 │
+ │ Download: https://repo1.maven.org/maven2/com/itextpdf/       │
+ │          itextpdf/5.5.13/itextpdf-5.5.13.jar                │
+ │ → Right-click the link → Save As → save to lib/ folder       │
+ └──────────────────────────────────────────────────────────────┘
+
+ ⚠ NOTE: jcalendar is NO LONGER NEEDED. Do not add it.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ STEP 1 ► COPY BOTH JARs INTO THE lib/ FOLDER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ After downloading, paste both JARs here:
+
+   StudentPortal\
+     lib\
+       mysql-connector-java-8.0.28.jar   ← paste here
+       itextpdf-5.5.13.jar               ← paste here
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ STEP 2 ► SET YOUR MYSQL PASSWORD
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ Open:  src\student\portal\system\Conn.java
+
+ Find this line:
+   "root", "Bhumika@678"
+
+ Change "Bhumika@678" to YOUR MySQL password.
+ If no password, use:  "root", ""
+ Save the file (Ctrl+S).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ STEP 3 ► RUN THE DATABASE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ 1. Open MySQL 8.0 Command Line Client (from Start menu)
+ 2. Enter your MySQL password
+ 3. Type this command and press Enter:
+      source C:/Users/Aryan/Downloads/StudentPortal/database_setup.sql;
+
+    (Change the path to wherever you extracted this project)
+
+ 4. You should see: "Database setup complete!"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ STEP 4 ► OPEN IN NETBEANS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ 1. Open Apache NetBeans
+ 2. File → Open Project
+ 3. Browse to the StudentPortal folder
+ 4. Click "Open Project"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ STEP 5 ► ADD JARs TO NETBEANS LIBRARIES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ 1. Right-click project name → Properties
+ 2. Click "Libraries" on the left
+ 3. Click "Add JAR/Folder"
+ 4. Navigate to StudentPortal\lib\
+ 5. Select mysql-connector-java-8.0.28.jar → Open
+ 6. Click "Add JAR/Folder" again
+ 7. Select itextpdf-5.5.13.jar → Open
+ 8. Click OK
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ STEP 6 ► CLEAN, BUILD AND RUN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ 1. Right-click project → Clean and Build  (Shift+F11)
+ 2. Press F6 to Run ▶
+ 3. The University Portal login screen will open!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ LOGIN CREDENTIALS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ ┌──────────────────────────────────────────────────────────┐
+ │ ADMIN (1 account)                                        │
+ │   Username : admin                                       │
+ │   Password : admin@123                                   │
+ ├──────────────────────────────────────────────────────────┤
+ │ STUDENTS (5 accounts — same password for all)            │
+ │   Login ID : 1001  Password: stud@123  (John Doe)        │
+ │   Login ID : 1002  Password: stud@123  (Jane Smith)      │
+ │   Login ID : 1003  Password: stud@123  (Rahul Kumar)     │
+ │   Login ID : 1004  Password: stud@123  (Priya Sharma)    │
+ │   Login ID : 1005  Password: stud@123  (Amit Patel)      │
+ ├──────────────────────────────────────────────────────────┤
+ │ TEACHERS (3 accounts — same password for all)            │
+ │   Login ID : T001  Password: teach@123 (Dr. Anita Sharma)│
+ │   Login ID : T002  Password: teach@123 (Prof. Ravi Mehta)│
+ │   Login ID : T003  Password: teach@123 (Ms. Prerna Joshi)│
+ └──────────────────────────────────────────────────────────┘
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ WHAT'S IN THIS PROJECT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ UNIVERSITY PORTAL:
+  ✔ Login with Roll No + Password
+  ✔ Dashboard (marks, fees, attendance, achievements)
+  ✔ Profile page with Download PDF button
+
+ TEACHER PORTAL (NEW):
+  ✔ Login with Teacher ID + Password
+  ✔ Dashboard showing profile summary
+  ✔ Full profile page
+  ✔ Download Teacher Profile PDF
+
+ ADMIN PANEL:
+  ✔ Add / Update / Delete Students
+  ✔ Add / Update / Delete Teachers
+  ✔ Student table shows Login ID + Password columns
+  ✔ Teacher table shows Login ID + Password columns
+  ✔ "Download Report" button in each row → generates PDF
+  ✔ "Download Full Report" → PDF of ALL students + teachers
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ERRORS FIXED IN THIS VERSION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ ✔ "package com.toedter.calendar does not exist"
+   → Removed JDateChooser completely. Uses plain text field now.
+
+ ✔ "package com.itextpdf.text does not exist"
+   → Fixed by placing itextpdf-5.5.13.jar in lib/ folder
+
+ ✔ "package Font/Document/PdfPTable does not exist"
+   → All iText imports fixed
+
+ ✔ build.xml updated to auto-read all JARs from lib/ folder
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ ❌ Still getting compile errors about iText?
+    → Make sure itextpdf-5.5.13.jar is INSIDE the lib/ folder
+    → AND added to NetBeans Libraries (Step 5)
+
+ ❌ "Access denied" MySQL error?
+    → Wrong password in Conn.java. Fix Step 2.
+
+ ❌ "Database not found"?
+    → Run database_setup.sql in MySQL first. Redo Step 3.
+
+ ❌ "MySQL not running"?
+    → Press Win+R → type services.msc → find MySQL80 → Start it

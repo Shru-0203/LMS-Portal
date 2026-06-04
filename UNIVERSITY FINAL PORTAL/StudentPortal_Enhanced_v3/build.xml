@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="StudentPortal" default="run" basedir=".">
+
+    <description>University Portal Build Script</description>
+
+    <property name="src.dir"           value="src"/>
+    <property name="build.dir"         value="build"/>
+    <property name="build.classes.dir" value="${build.dir}/classes"/>
+    <property name="dist.dir"          value="dist"/>
+    <property name="dist.jar"          value="${dist.dir}/UniversityPortal.jar"/>
+    <property name="lib.dir"           value="lib"/>
+    <property name="main.class"        value="student.portal.system.LoginSelector"/>
+    <property name="source.encoding"   value="UTF-8"/>
+    <property name="debug"             value="true"/>
+
+    <!-- Load project.properties so NetBeans absolute-path references work too -->
+    <property file="nbproject/project.properties"/>
+
+    <!-- Classpath: picks up lib/ folder AND any absolute path set by NetBeans -->
+    <path id="compile.classpath">
+        <fileset dir="${lib.dir}" includes="*.jar" erroronmissingdir="false"/>
+        <!-- Also include jar if NetBeans set an absolute path reference -->
+        <pathelement path="${file.reference.mysql-connector-java-8.0.28.jar}"/>
+        <pathelement path="${javac.classpath}"/>
+    </path>
+
+    <path id="run.classpath">
+        <pathelement path="${build.classes.dir}"/>
+        <fileset dir="${lib.dir}" includes="*.jar" erroronmissingdir="false"/>
+        <pathelement path="${file.reference.mysql-connector-java-8.0.28.jar}"/>
+        <pathelement path="${javac.classpath}"/>
+    </path>
+
+    <target name="init">
+        <mkdir dir="${build.classes.dir}"/>
+        <mkdir dir="${dist.dir}"/>
+    </target>
+
+    <target name="compile" depends="init" description="Compile source files">
+        <javac srcdir="${src.dir}"
+               destdir="${build.classes.dir}"
+               classpathref="compile.classpath"
+               encoding="${source.encoding}"
+               debug="${debug}"
+               includeantruntime="false"
+               fork="true"
+               release="11">
+            <compilerarg value="-Xlint:-options"/>
+        </javac>
+    </target>
+
+    <target name="jar" depends="compile" description="Build JAR">
+        <manifestclasspath property="jar.classpath" jarfile="${dist.jar}">
+            <classpath refid="compile.classpath"/>
+        </manifestclasspath>
+        <jar destfile="${dist.jar}" basedir="${build.classes.dir}">
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}"/>
+                <attribute name="Class-Path" value="${jar.classpath}"/>
+            </manifest>
+        </jar>
+        <!-- Copy all found jars to dist/lib so JAR can find them -->
+        <mkdir dir="${dist.dir}/lib"/>
+        <copy todir="${dist.dir}/lib" flatten="true" failonerror="false">
+            <fileset dir="${lib.dir}" includes="*.jar" erroronmissingdir="false"/>
+        </copy>
+        <!-- Also copy the mysql jar if it was referenced by absolute path -->
+        <copy todir="${dist.dir}/lib" flatten="true" failonerror="false"
+              file="${file.reference.mysql-connector-java-8.0.28.jar}"/>
+        <echo message="BUILD SUCCESSFUL — ${dist.jar}"/>
+    </target>
+
+    <target name="run" depends="compile" description="Run the application">
+        <java classname="${main.class}" fork="true" failonerror="true">
+            <classpath refid="run.classpath"/>
+        </java>
+    </target>
+
+    <target name="clean" description="Clean">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+        <echo message="Cleaned."/>
+    </target>
+
+    <target name="rebuild" depends="clean,jar"/>
+    <target name="default" depends="run"/>
+
+</project>
